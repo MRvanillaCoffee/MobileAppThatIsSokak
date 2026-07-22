@@ -6,10 +6,10 @@ class AppColors {
   //Color
   static const Color primary = Color.fromARGB(255, 220, 124, 255);
   static const Color secondary = Color.fromRGBO(255, 175, 255, 1);
-  static const Color accent = Color.fromARGB(255, 255, 212, 41);
+  static const Color accent = Color.fromARGB(255, 190, 202, 255);
   //BgColor
-  static const Color bgPrimary = Color.fromARGB(255, 228, 228, 228);
-  static const Color bgSecondary = Color.fromARGB(255, 255, 189, 189);
+  static const Color bgPrimary = Color.fromARGB(255, 213, 153, 228);
+  static const Color bgSecondary = Color.fromARGB(255, 255, 216, 237);
   //TextColor
   static const Color textPrimary = Color.fromARGB(255, 0, 0, 0);
   static const Color textSecondary = Color.fromARGB(255, 142, 142, 142);
