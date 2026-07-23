@@ -1,9 +1,10 @@
+import 'screens/login_screen.dart';
 import 'package:flutter/material.dart';
 // import 'screens/home_screen.dart';
 import 'screens/profile_screen.dart';
 
 void main() {
- runApp(const MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -15,18 +16,16 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'App Name V2 DEMO',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.blue,
-          ),
-          useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
       ),
+
       // routes: {
       //   '/':(context) => HomeScreen(),
       //   '/profile':(context) => ProfileScreen(),
       // },
 
       // initialRoute: '/profile',
-
       home: ProfileScreen(),
     );
   }
