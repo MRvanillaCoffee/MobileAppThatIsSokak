@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
       // },
 
       // initialRoute: '/profile',
-      home: ProfileScreen(),
+      home: LoginScreen(),
     );
   }
 }
