@@ -85,9 +85,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Registration failed: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Registration failed: $e')));
     } finally {
       if (mounted) setState(() => isLoading = false);
     }
@@ -256,6 +256,58 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                           ),
                         ),
+                        const SizedBox(height: 20),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Divider(
+                                color: AppColors.textSecondary.withOpacity(0.3),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: Text(
+                                'Or continue with',
+                                style: AppTextStyles.heading3.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Divider(
+                                color: AppColors.textSecondary.withOpacity(0.3),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 18),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _SocialLoginButton(
+                              icon: Icons.g_mobiledata,
+                              onPressed: () {
+                                // TODO: Hook up Google sign-in
+                              },
+                            ),
+                            const SizedBox(width: 16),
+                            _SocialLoginButton(
+                              icon: Icons.apple,
+                              onPressed: () {
+                                // TODO: Hook up Apple sign-in
+                              },
+                            ),
+                            const SizedBox(width: 16),
+                            _SocialLoginButton(
+                              icon: Icons.facebook,
+                              onPressed: () {
+                                // TODO: Hook up Facebook sign-in
+                              },
+                            ),
+                          ],
+                        ),
                         const SizedBox(height: 18),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -316,6 +368,35 @@ class _PersonBadge extends StatelessWidget {
         border: Border.all(color: Colors.white, width: 3),
       ),
       child: const Icon(Icons.person_add_alt, size: 32, color: Colors.white),
+    );
+  }
+}
+
+/// Circular outlined icon button used for third-party (social) login
+/// options. Purely presentational — wire up [onPressed] to the actual
+/// auth provider call when ready.
+class _SocialLoginButton extends StatelessWidget {
+  const _SocialLoginButton({required this.icon, required this.onPressed});
+
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.bgSecondary,
+      shape: const CircleBorder(
+        side: BorderSide(color: Colors.black12, width: 1),
+      ),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onPressed,
+        child: SizedBox(
+          width: 52,
+          height: 52,
+          child: Icon(icon, size: 26, color: AppColors.textPrimary),
+        ),
+      ),
     );
   }
 }

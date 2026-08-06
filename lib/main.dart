@@ -1,6 +1,7 @@
 import 'screens/login_screen.dart';
 import 'package:flutter/material.dart';
 // import 'screens/home_screen.dart';
+import 'screens/main_screen.dart';
 import 'screens/profile_screen.dart';
 
 void main() {
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
       // },
 
       // initialRoute: '/profile',
-      home: LoginScreen(),
+      home: MainScreen(),
     );
   }
 }

@@ -9,126 +9,140 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bgPrimary,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Profile',
-                style: AppTextStyles.heading1.copyWith(
-                  color: AppColors.textOnBg,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.bgPrimary, // top color
+              AppColors.primary, // bottom color
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Profile',
+                  style: AppTextStyles.heading1.copyWith(
+                    color: AppColors.textOnBg,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              // Avatar
-              Center(
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [AppColors.primary, AppColors.secondary],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.25),
-                            blurRadius: 24,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: const CircleAvatar(
-                        radius: 66,
-                        backgroundColor: AppColors.bgSecondary,
-                        backgroundImage: AssetImage('assets/images/pfp.jpg'),
-                      ),
-                    ),
-                    Positioned(
-                      bottom: 2,
-                      right: 2,
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
+                // Avatar
+                Center(
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
-                          color: AppColors.primary,
                           shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.bgPrimary,
-                            width: 3,
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [AppColors.primary, AppColors.secondary],
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withOpacity(0.35),
-                              blurRadius: 10,
-                              offset: const Offset(0, 3),
+                              color: AppColors.primary.withOpacity(0.25),
+                              blurRadius: 24,
+                              offset: const Offset(0, 8),
                             ),
                           ],
                         ),
-                        child: const Icon(
-                          Icons.edit,
-                          size: 16,
-                          color: Colors.white,
+                        child: const CircleAvatar(
+                          radius: 66,
+                          backgroundColor: AppColors.bgSecondary,
+                          backgroundImage: AssetImage('assets/images/pfp.jpg'),
                         ),
                       ),
+                      Positioned(
+                        bottom: 2,
+                        right: 2,
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.bgPrimary,
+                              width: 3,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withOpacity(0.35),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: const Icon(
+                            Icons.edit,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 48),
+
+                // Account Settings
+                _SectionHeader(title: 'Account Settings'),
+                const SizedBox(height: 16),
+                _SettingsCard(
+                  children: [
+                    ProfileListTile(
+                      icon: Icons.lock_outline,
+                      title: 'Change Password',
+                      subtitle: 'Update your password',
+                    ),
+                    ProfileListTile(
+                      icon: Icons.notifications_none,
+                      title: 'Notifications',
+                      subtitle: 'Manage your notifications',
+                    ),
+                    ProfileListTile(
+                      icon: Icons.logout,
+                      title: 'Log Out',
+                      subtitle: 'Sign out of your account',
+                      isLast: true,
+                      iconColor: AppColors.danger,
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 48),
+                const SizedBox(height: 36),
 
-              // Account Settings
-              _SectionHeader(title: 'Account Settings'),
-              const SizedBox(height: 16),
-              _SettingsCard(
-                children: [
-                  ProfileListTile(
-                    icon: Icons.lock_outline,
-                    title: 'Change Password',
-                    subtitle: 'Update your password',
-                  ),
-                  ProfileListTile(
-                    icon: Icons.notifications_none,
-                    title: 'Notifications',
-                    subtitle: 'Manage your notifications',
-                  ),
-                  ProfileListTile(
-                    icon: Icons.logout,
-                    title: 'Log Out',
-                    subtitle: 'Sign out of your account',
-                    isLast: true,
-                    iconColor: AppColors.danger,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 36),
-
-              // Preferences
-              _SectionHeader(title: 'Preferences'),
-              const SizedBox(height: 16),
-              _SettingsCard(
-                children: [
-                  ProfileListTile(
-                    icon: Icons.dark_mode_outlined,
-                    title: 'Dark Mode',
-                    subtitle: 'Toggle app theme',
-                  ),
-                  ProfileListTile(
-                    icon: Icons.language,
-                    title: 'Language',
-                    subtitle: 'Change app language',
-                    isLast: true,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 32),
-            ],
+                // Preferences
+                _SectionHeader(title: 'Preferences'),
+                const SizedBox(height: 16),
+                _SettingsCard(
+                  children: [
+                    ProfileListTile(
+                      icon: Icons.dark_mode_outlined,
+                      title: 'Dark Mode',
+                      subtitle: 'Toggle app theme',
+                    ),
+                    ProfileListTile(
+                      icon: Icons.language,
+                      title: 'Language',
+                      subtitle: 'Change app language',
+                      isLast: true,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 32),
+              ],
+            ),
           ),
         ),
       ),
