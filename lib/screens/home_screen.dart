@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
       originalPrice: 1499,
       badgeText: '20% OFF',
       badgeColor: AppColors.danger,
-      icon: Icons.electric_bolt_outlined,
+      imagePath: 'assets/images/stratocaster.jpg',
     ),
     _Product(
       id: 1,
@@ -44,13 +44,13 @@ class _HomeScreenState extends State<HomeScreen> {
       price: 2299,
       badgeText: 'EXCLUSIVE',
       badgeColor: Colors.black,
-      icon: Icons.music_note,
+      imagePath: 'assets/images/lespaul.jpg',
     ),
     _Product(
       id: 2,
       name: 'Yamaha FG800 Acoustic',
       price: 299,
-      icon: Icons.music_note_outlined,
+      imagePath: 'assets/images/fg800.jpg',
     ),
     _Product(
       id: 3,
@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
       price: 249,
       badgeText: 'NEW',
       badgeColor: Colors.black,
-      icon: Icons.speaker_outlined,
+      imagePath: 'assets/images/katana50.jpg',
     ),
     _Product(
       id: 4,
@@ -67,13 +67,13 @@ class _HomeScreenState extends State<HomeScreen> {
       originalPrice: 699,
       badgeText: '15% OFF',
       badgeColor: AppColors.danger,
-      icon: Icons.graphic_eq,
+      imagePath: 'assets/images/SR300E.jpg',
     ),
     _Product(
       id: 5,
       name: 'D\'Addario String Set',
       price: 12,
-      icon: Icons.piano_outlined,
+      imagePath: 'assets/images/StringSet.jpg',
     ),
   ];
 
@@ -259,13 +259,13 @@ class _Product {
   final double? originalPrice;
   final String? badgeText;
   final Color? badgeColor;
-  final IconData icon;
+  final String imagePath;
 
   const _Product({
     required this.id,
     required this.name,
     required this.price,
-    required this.icon,
+    required this.imagePath,
     this.originalPrice,
     this.badgeText,
     this.badgeColor,
@@ -349,12 +349,28 @@ class _ProductCard extends StatelessWidget {
             children: [
               Container(
                 width: double.infinity,
+                height: double.infinity,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: Center(
-                  child: Icon(product.icon, size: 48, color: AppColors.primary),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  product.imagePath,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    // Shown if the asset path is wrong or missing from
+                    // pubspec.yaml, instead of crashing the whole screen.
+                    return const Center(
+                      child: Icon(
+                        Icons.image_not_supported_outlined,
+                        size: 32,
+                        color: Colors.black26,
+                      ),
+                    );
+                  },
                 ),
               ),
               if (product.badgeText != null)
