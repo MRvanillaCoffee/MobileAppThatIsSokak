@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
+import '../widgets/modern_bottom_nav_bar.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 import 'search_screen.dart';
@@ -15,34 +15,44 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int currentIndex = 0;
 
-  final List<Widget> screens = [
-    const Center(child: Text('Home Screen')),
-    const Center(child: Text('Search Screen')),
-    const Center(child: Text('Profile Screen')),
+  final List<Widget> pages = [
+    const HomeScreen(),
+    const SearchScreen(),
+    const ProfileScreen(),
   ];
 
-  final List<Widget> pages = [HomeScreen(), SearchScreen(), ProfileScreen()];
+  final List<ModernNavItem> navItems = const [
+    ModernNavItem(
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home,
+      label: 'Home',
+    ),
+    ModernNavItem(
+      icon: Icons.search_outlined,
+      selectedIcon: Icons.search,
+      label: 'Search',
+    ),
+    ModernNavItem(
+      icon: Icons.person_outline,
+      selectedIcon: Icons.person,
+      label: 'Profile',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Main Screen')),
-      body: pages[currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
+      backgroundColor: Colors.transparent,
+      extendBody: true,
+      body: IndexedStack(index: currentIndex, children: pages),
+      bottomNavigationBar: ModernBottomNavBar(
         currentIndex: currentIndex,
+        items: navItems,
         onTap: (index) {
           setState(() {
             currentIndex = index;
           });
         },
-        selectedItemColor: AppColors.accent,
-        unselectedItemColor: AppColors.secondary,
-        type: BottomNavigationBarType.fixed,
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
       ),
     );
   }
